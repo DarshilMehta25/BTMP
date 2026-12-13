@@ -1,2 +1,2 @@
 Project Supervisor: Dr. Ram Narayan Yadav
-Title: Detailed Configuration Aware Model Offloading Strategy in MEC
+Title: Detailed Fairness Aware Configuration Based Model Offloading Strategy in MEC
