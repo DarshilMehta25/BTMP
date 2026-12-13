@@ -1,69 +1,153 @@
+
 class FASRA:
+    """
+    Fairness-Aware Service Request Admission (FASRA).
 
-    def __init__(self, edge_server, configuration_cache,
-                 fairness_manager, resource_allocator,
-                 latency_calculator, lyapunov_parameter):
+    Coordinates:
+    1. Candidate option generation.
+    2. LR-PDH optimization.
+    3. Final selected-option validation.
 
-        self.edge_server = edge_server
-        self.configuration_cache = configuration_cache
+    Resource allocation, inference execution and fairness queue
+    updates remain the responsibility of SimulationController.
+    """
 
-        self.fairness_manager = fairness_manager
-        self.resource_allocator = resource_allocator
+    def __init__(self, candidate_option_generator, lr_pdh):
 
-        self.latency_calculator = latency_calculator
+        if candidate_option_generator is None:
+            raise ValueError(
+                "CandidateOptionGenerator cannot be None."
+            )
 
-        self.V = lyapunov_parameter
+        if lr_pdh is None:
+            raise ValueError(
+                "LRPDH optimizer cannot be None."
+            )
 
-        self.lr_pdh = LRPDH(
-            edge_server.computation,
-            edge_server.bandwidth,
-            number_of_iterations=100
-        )
-
-        self.pfr = PrimalFeasibilityRepair(
-            edge_server.computation,
-            edge_server.bandwidth
-        )
+        self.candidate_option_generator = candidate_option_generator
+        self.lr_pdh = lr_pdh
 
         self.candidate_options = []
+        self.selected_options = []
         self.selected_requests = []
 
-    def identify_feasible_configurations(self, request):
+        self.lower_bound = 0.0
+        self.upper_bound = 0.0
 
-        feasible_configurations = []
-
-        for configuration in self.configuration_cache.get_cached_configurations():
-
-            if configuration.class_id != request.class_id:
-                continue
-
-            if configuration.accuracy < request.minimum_accuracy:
-                continue
-
-            feasible_configurations.append(configuration)
-
-        return feasible_configurations
+    # ==========================================
+    # GENERATE CANDIDATE OPTIONS
+    # ==========================================
 
     def generate_candidates(self, requests):
 
-        pass
+        requests = list(requests)
 
-    def calculate_candidate_rewards(self):
+        self.candidate_options = (
+            self.candidate_option_generator.generate_options(
+                requests
+            )
+        )
 
-        pass
+        return self.candidate_options
+
+    # ==========================================
+    # SELECT REQUESTS USING LR-PDH
+    # ==========================================
 
     def select_requests(self, requests):
 
-        pass
+        self.selected_options = []
+        self.selected_requests = []
 
-    def allocate_resources(self):
+        self.lower_bound = 0.0
+        self.upper_bound = 0.0
 
-        pass
+        # Step 1: Generate all feasible candidate options.
+        self.generate_candidates(requests)
 
-    def execute_inference(self):
+        # Step 2: Optimize the candidate options.
+        (
+            self.selected_options,
+            self.lower_bound,
+            self.upper_bound
+        ) = self.lr_pdh.optimize(
+            self.candidate_options
+        )
 
-        pass
+        # Step 3: Extract selected requests.
+        self.selected_requests = [
+            option.request
+            for option in self.selected_options
+        ]
 
-    def update_fairness_queues(self):
+        return (
+            self.selected_options,
+            self.lower_bound,
+            self.upper_bound
+        )
 
-        pass
+    # ==========================================
+    # COMPLETE FASRA OPTIMIZATION
+    # ==========================================
+
+    def optimize(self, requests):
+
+        return self.select_requests(requests)
+
+    # ==========================================
+    # GET RESULTS
+    # ==========================================
+
+    def get_selected_options(self):
+
+        return list(self.selected_options)
+
+    def get_selected_requests(self):
+
+        return list(self.selected_requests)
+
+    def get_candidate_options(self):
+
+        return list(self.candidate_options)
+
+    def get_optimization_bounds(self):
+
+        return {
+            "lower_bound": self.lower_bound,
+            "upper_bound": self.upper_bound
+        }
+
+
+class GreedyFASRA:
+    """Drop-in FASRA-compatible adapter for greedy selection baselines.
+
+    ``fairness_aware=False`` implements profit-only selection (POS): the
+    candidate generator is asked to omit virtual-queue rewards. ``True``
+    implements greedy resource allocation (GRA) with the normal FASRA reward.
+    """
+
+    def __init__(self, candidate_option_generator, greedy_allocator):
+        if candidate_option_generator is None or greedy_allocator is None:
+            raise ValueError("Candidate generator and greedy allocator are required")
+        self.candidate_option_generator = candidate_option_generator
+        self.greedy_allocator = greedy_allocator
+        self.candidate_options = []
+        self.selected_options = []
+        self.lower_bound = 0.0
+        self.upper_bound = 0.0
+
+    def optimize(self, requests):
+        self.candidate_options = self.candidate_option_generator.generate_options(requests)
+        self.selected_options = self.greedy_allocator.allocate(self.candidate_options)
+        objective = sum(float(option.reward) for option in self.selected_options)
+        # For a feasible greedy solution, this is a primal objective only;
+        # no dual upper bound is claimed for this baseline.
+        self.lower_bound = objective
+        self.upper_bound = None
+        return list(self.selected_options), self.lower_bound, self.upper_bound
+
+    def get_candidate_options(self):
+        return list(self.candidate_options)
+
+    def get_selected_options(self):
+        return list(self.selected_options)

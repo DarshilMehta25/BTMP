@@ -1,0 +1,1067 @@
+
+============================================================
+FAIRNESS-AWARE EDGE SIMULATION
+============================================================
+
+[1] Initializing experiment setup...
+Service classes: 2
+End devices: 4
+DNN configurations: 4
+
+[2] Initializing fairness manager...
+
+[3] Initializing configuration cache...
+
+[4] Initializing epoch manager...
+
+[5] Initializing request generator...
+
+[6] Initializing candidate option generator...
+
+[7] Initializing LR-PDH optimizer...
+
+[8] Initializing resource allocator...
+
+[9] Initializing inference executor...
+
+[10] Initializing metrics collector...
+
+[11] Connecting simulation components...
+
+============================================================
+STARTING SIMULATION
+Total slots: 500
+Random seed: 42
+Selection algorithm: lr-pdh
+Allocation mode: paired
+============================================================
+
+Processing slot 1/500
+
+Processing slot 2/500
+
+Processing slot 3/500
+
+Processing slot 4/500
+
+Processing slot 5/500
+
+Processing slot 6/500
+
+Processing slot 7/500
+
+Processing slot 8/500
+
+Processing slot 9/500
+
+Processing slot 10/500
+
+Processing slot 11/500
+
+Processing slot 12/500
+
+Processing slot 13/500
+
+Processing slot 14/500
+
+Processing slot 15/500
+
+Processing slot 16/500
+
+Processing slot 17/500
+
+Processing slot 18/500
+
+Processing slot 19/500
+
+Processing slot 20/500
+
+Processing slot 21/500
+
+Processing slot 22/500
+
+Processing slot 23/500
+
+Processing slot 24/500
+
+Processing slot 25/500
+
+Processing slot 26/500
+
+Processing slot 27/500
+
+Processing slot 28/500
+
+Processing slot 29/500
+
+Processing slot 30/500
+
+Processing slot 31/500
+
+Processing slot 32/500
+
+Processing slot 33/500
+
+Processing slot 34/500
+
+Processing slot 35/500
+
+Processing slot 36/500
+
+Processing slot 37/500
+
+Processing slot 38/500
+
+Processing slot 39/500
+
+Processing slot 40/500
+
+Processing slot 41/500
+
+Processing slot 42/500
+
+Processing slot 43/500
+
+Processing slot 44/500
+
+Processing slot 45/500
+
+Processing slot 46/500
+
+Processing slot 47/500
+
+Processing slot 48/500
+
+Processing slot 49/500
+
+Processing slot 50/500
+
+Processing slot 51/500
+
+Processing slot 52/500
+
+Processing slot 53/500
+
+Processing slot 54/500
+
+Processing slot 55/500
+
+Processing slot 56/500
+
+Processing slot 57/500
+
+Processing slot 58/500
+
+Processing slot 59/500
+
+Processing slot 60/500
+
+Processing slot 61/500
+
+Processing slot 62/500
+
+Processing slot 63/500
+
+Processing slot 64/500
+
+Processing slot 65/500
+
+Processing slot 66/500
+
+Processing slot 67/500
+
+Processing slot 68/500
+
+Processing slot 69/500
+
+Processing slot 70/500
+
+Processing slot 71/500
+
+Processing slot 72/500
+
+Processing slot 73/500
+
+Processing slot 74/500
+
+Processing slot 75/500
+
+Processing slot 76/500
+
+Processing slot 77/500
+
+Processing slot 78/500
+
+Processing slot 79/500
+
+Processing slot 80/500
+
+Processing slot 81/500
+
+Processing slot 82/500
+
+Processing slot 83/500
+
+Processing slot 84/500
+
+Processing slot 85/500
+
+Processing slot 86/500
+
+Processing slot 87/500
+
+Processing slot 88/500
+
+Processing slot 89/500
+
+Processing slot 90/500
+
+Processing slot 91/500
+
+Processing slot 92/500
+
+Processing slot 93/500
+
+Processing slot 94/500
+
+Processing slot 95/500
+
+Processing slot 96/500
+
+Processing slot 97/500
+
+Processing slot 98/500
+
+Processing slot 99/500
+
+Processing slot 100/500
+
+Processing slot 101/500
+
+Processing slot 102/500
+
+Processing slot 103/500
+
+Processing slot 104/500
+
+Processing slot 105/500
+
+Processing slot 106/500
+
+Processing slot 107/500
+
+Processing slot 108/500
+
+Processing slot 109/500
+
+Processing slot 110/500
+
+Processing slot 111/500
+
+Processing slot 112/500
+
+Processing slot 113/500
+
+Processing slot 114/500
+
+Processing slot 115/500
+
+Processing slot 116/500
+
+Processing slot 117/500
+
+Processing slot 118/500
+
+Processing slot 119/500
+
+Processing slot 120/500
+
+Processing slot 121/500
+
+Processing slot 122/500
+
+Processing slot 123/500
+
+Processing slot 124/500
+
+Processing slot 125/500
+
+Processing slot 126/500
+
+Processing slot 127/500
+
+Processing slot 128/500
+
+Processing slot 129/500
+
+Processing slot 130/500
+
+Processing slot 131/500
+
+Processing slot 132/500
+
+Processing slot 133/500
+
+Processing slot 134/500
+
+Processing slot 135/500
+
+Processing slot 136/500
+
+Processing slot 137/500
+
+Processing slot 138/500
+
+Processing slot 139/500
+
+Processing slot 140/500
+
+Processing slot 141/500
+
+Processing slot 142/500
+
+Processing slot 143/500
+
+Processing slot 144/500
+
+Processing slot 145/500
+
+Processing slot 146/500
+
+Processing slot 147/500
+
+Processing slot 148/500
+
+Processing slot 149/500
+
+Processing slot 150/500
+
+Processing slot 151/500
+
+Processing slot 152/500
+
+Processing slot 153/500
+
+Processing slot 154/500
+
+Processing slot 155/500
+
+Processing slot 156/500
+
+Processing slot 157/500
+
+Processing slot 158/500
+
+Processing slot 159/500
+
+Processing slot 160/500
+
+Processing slot 161/500
+
+Processing slot 162/500
+
+Processing slot 163/500
+
+Processing slot 164/500
+
+Processing slot 165/500
+
+Processing slot 166/500
+
+Processing slot 167/500
+
+Processing slot 168/500
+
+Processing slot 169/500
+
+Processing slot 170/500
+
+Processing slot 171/500
+
+Processing slot 172/500
+
+Processing slot 173/500
+
+Processing slot 174/500
+
+Processing slot 175/500
+
+Processing slot 176/500
+
+Processing slot 177/500
+
+Processing slot 178/500
+
+Processing slot 179/500
+
+Processing slot 180/500
+
+Processing slot 181/500
+
+Processing slot 182/500
+
+Processing slot 183/500
+
+Processing slot 184/500
+
+Processing slot 185/500
+
+Processing slot 186/500
+
+Processing slot 187/500
+
+Processing slot 188/500
+
+Processing slot 189/500
+
+Processing slot 190/500
+
+Processing slot 191/500
+
+Processing slot 192/500
+
+Processing slot 193/500
+
+Processing slot 194/500
+
+Processing slot 195/500
+
+Processing slot 196/500
+
+Processing slot 197/500
+
+Processing slot 198/500
+
+Processing slot 199/500
+
+Processing slot 200/500
+
+Processing slot 201/500
+
+Processing slot 202/500
+
+Processing slot 203/500
+
+Processing slot 204/500
+
+Processing slot 205/500
+
+Processing slot 206/500
+
+Processing slot 207/500
+
+Processing slot 208/500
+
+Processing slot 209/500
+
+Processing slot 210/500
+
+Processing slot 211/500
+
+Processing slot 212/500
+
+Processing slot 213/500
+
+Processing slot 214/500
+
+Processing slot 215/500
+
+Processing slot 216/500
+
+Processing slot 217/500
+
+Processing slot 218/500
+
+Processing slot 219/500
+
+Processing slot 220/500
+
+Processing slot 221/500
+
+Processing slot 222/500
+
+Processing slot 223/500
+
+Processing slot 224/500
+
+Processing slot 225/500
+
+Processing slot 226/500
+
+Processing slot 227/500
+
+Processing slot 228/500
+
+Processing slot 229/500
+
+Processing slot 230/500
+
+Processing slot 231/500
+
+Processing slot 232/500
+
+Processing slot 233/500
+
+Processing slot 234/500
+
+Processing slot 235/500
+
+Processing slot 236/500
+
+Processing slot 237/500
+
+Processing slot 238/500
+
+Processing slot 239/500
+
+Processing slot 240/500
+
+Processing slot 241/500
+
+Processing slot 242/500
+
+Processing slot 243/500
+
+Processing slot 244/500
+
+Processing slot 245/500
+
+Processing slot 246/500
+
+Processing slot 247/500
+
+Processing slot 248/500
+
+Processing slot 249/500
+
+Processing slot 250/500
+
+Processing slot 251/500
+
+Processing slot 252/500
+
+Processing slot 253/500
+
+Processing slot 254/500
+
+Processing slot 255/500
+
+Processing slot 256/500
+
+Processing slot 257/500
+
+Processing slot 258/500
+
+Processing slot 259/500
+
+Processing slot 260/500
+
+Processing slot 261/500
+
+Processing slot 262/500
+
+Processing slot 263/500
+
+Processing slot 264/500
+
+Processing slot 265/500
+
+Processing slot 266/500
+
+Processing slot 267/500
+
+Processing slot 268/500
+
+Processing slot 269/500
+
+Processing slot 270/500
+
+Processing slot 271/500
+
+Processing slot 272/500
+
+Processing slot 273/500
+
+Processing slot 274/500
+
+Processing slot 275/500
+
+Processing slot 276/500
+
+Processing slot 277/500
+
+Processing slot 278/500
+
+Processing slot 279/500
+
+Processing slot 280/500
+
+Processing slot 281/500
+
+Processing slot 282/500
+
+Processing slot 283/500
+
+Processing slot 284/500
+
+Processing slot 285/500
+
+Processing slot 286/500
+
+Processing slot 287/500
+
+Processing slot 288/500
+
+Processing slot 289/500
+
+Processing slot 290/500
+
+Processing slot 291/500
+
+Processing slot 292/500
+
+Processing slot 293/500
+
+Processing slot 294/500
+
+Processing slot 295/500
+
+Processing slot 296/500
+
+Processing slot 297/500
+
+Processing slot 298/500
+
+Processing slot 299/500
+
+Processing slot 300/500
+
+Processing slot 301/500
+
+Processing slot 302/500
+
+Processing slot 303/500
+
+Processing slot 304/500
+
+Processing slot 305/500
+
+Processing slot 306/500
+
+Processing slot 307/500
+
+Processing slot 308/500
+
+Processing slot 309/500
+
+Processing slot 310/500
+
+Processing slot 311/500
+
+Processing slot 312/500
+
+Processing slot 313/500
+
+Processing slot 314/500
+
+Processing slot 315/500
+
+Processing slot 316/500
+
+Processing slot 317/500
+
+Processing slot 318/500
+
+Processing slot 319/500
+
+Processing slot 320/500
+
+Processing slot 321/500
+
+Processing slot 322/500
+
+Processing slot 323/500
+
+Processing slot 324/500
+
+Processing slot 325/500
+
+Processing slot 326/500
+
+Processing slot 327/500
+
+Processing slot 328/500
+
+Processing slot 329/500
+
+Processing slot 330/500
+
+Processing slot 331/500
+
+Processing slot 332/500
+
+Processing slot 333/500
+
+Processing slot 334/500
+
+Processing slot 335/500
+
+Processing slot 336/500
+
+Processing slot 337/500
+
+Processing slot 338/500
+
+Processing slot 339/500
+
+Processing slot 340/500
+
+Processing slot 341/500
+
+Processing slot 342/500
+
+Processing slot 343/500
+
+Processing slot 344/500
+
+Processing slot 345/500
+
+Processing slot 346/500
+
+Processing slot 347/500
+
+Processing slot 348/500
+
+Processing slot 349/500
+
+Processing slot 350/500
+
+Processing slot 351/500
+
+Processing slot 352/500
+
+Processing slot 353/500
+
+Processing slot 354/500
+
+Processing slot 355/500
+
+Processing slot 356/500
+
+Processing slot 357/500
+
+Processing slot 358/500
+
+Processing slot 359/500
+
+Processing slot 360/500
+
+Processing slot 361/500
+
+Processing slot 362/500
+
+Processing slot 363/500
+
+Processing slot 364/500
+
+Processing slot 365/500
+
+Processing slot 366/500
+
+Processing slot 367/500
+
+Processing slot 368/500
+
+Processing slot 369/500
+
+Processing slot 370/500
+
+Processing slot 371/500
+
+Processing slot 372/500
+
+Processing slot 373/500
+
+Processing slot 374/500
+
+Processing slot 375/500
+
+Processing slot 376/500
+
+Processing slot 377/500
+
+Processing slot 378/500
+
+Processing slot 379/500
+
+Processing slot 380/500
+
+Processing slot 381/500
+
+Processing slot 382/500
+
+Processing slot 383/500
+
+Processing slot 384/500
+
+Processing slot 385/500
+
+Processing slot 386/500
+
+Processing slot 387/500
+
+Processing slot 388/500
+
+Processing slot 389/500
+
+Processing slot 390/500
+
+Processing slot 391/500
+
+Processing slot 392/500
+
+Processing slot 393/500
+
+Processing slot 394/500
+
+Processing slot 395/500
+
+Processing slot 396/500
+
+Processing slot 397/500
+
+Processing slot 398/500
+
+Processing slot 399/500
+
+Processing slot 400/500
+
+Processing slot 401/500
+
+Processing slot 402/500
+
+Processing slot 403/500
+
+Processing slot 404/500
+
+Processing slot 405/500
+
+Processing slot 406/500
+
+Processing slot 407/500
+
+Processing slot 408/500
+
+Processing slot 409/500
+
+Processing slot 410/500
+
+Processing slot 411/500
+
+Processing slot 412/500
+
+Processing slot 413/500
+
+Processing slot 414/500
+
+Processing slot 415/500
+
+Processing slot 416/500
+
+Processing slot 417/500
+
+Processing slot 418/500
+
+Processing slot 419/500
+
+Processing slot 420/500
+
+Processing slot 421/500
+
+Processing slot 422/500
+
+Processing slot 423/500
+
+Processing slot 424/500
+
+Processing slot 425/500
+
+Processing slot 426/500
+
+Processing slot 427/500
+
+Processing slot 428/500
+
+Processing slot 429/500
+
+Processing slot 430/500
+
+Processing slot 431/500
+
+Processing slot 432/500
+
+Processing slot 433/500
+
+Processing slot 434/500
+
+Processing slot 435/500
+
+Processing slot 436/500
+
+Processing slot 437/500
+
+Processing slot 438/500
+
+Processing slot 439/500
+
+Processing slot 440/500
+
+Processing slot 441/500
+
+Processing slot 442/500
+
+Processing slot 443/500
+
+Processing slot 444/500
+
+Processing slot 445/500
+
+Processing slot 446/500
+
+Processing slot 447/500
+
+Processing slot 448/500
+
+Processing slot 449/500
+
+Processing slot 450/500
+
+Processing slot 451/500
+
+Processing slot 452/500
+
+Processing slot 453/500
+
+Processing slot 454/500
+
+Processing slot 455/500
+
+Processing slot 456/500
+
+Processing slot 457/500
+
+Processing slot 458/500
+
+Processing slot 459/500
+
+Processing slot 460/500
+
+Processing slot 461/500
+
+Processing slot 462/500
+
+Processing slot 463/500
+
+Processing slot 464/500
+
+Processing slot 465/500
+
+Processing slot 466/500
+
+Processing slot 467/500
+
+Processing slot 468/500
+
+Processing slot 469/500
+
+Processing slot 470/500
+
+Processing slot 471/500
+
+Processing slot 472/500
+
+Processing slot 473/500
+
+Processing slot 474/500
+
+Processing slot 475/500
+
+Processing slot 476/500
+
+Processing slot 477/500
+
+Processing slot 478/500
+
+Processing slot 479/500
+
+Processing slot 480/500
+
+Processing slot 481/500
+
+Processing slot 482/500
+
+Processing slot 483/500
+
+Processing slot 484/500
+
+Processing slot 485/500
+
+Processing slot 486/500
+
+Processing slot 487/500
+
+Processing slot 488/500
+
+Processing slot 489/500
+
+Processing slot 490/500
+
+Processing slot 491/500
+
+Processing slot 492/500
+
+Processing slot 493/500
+
+Processing slot 494/500
+
+Processing slot 495/500
+
+Processing slot 496/500
+
+Processing slot 497/500
+
+Processing slot 498/500
+
+Processing slot 499/500
+
+Processing slot 500/500
+
+============================================================
+SIMULATION SUMMARY
+============================================================
+
+Total slots: 500
+Total profit: 737.5999999999974
+
+Execution statistics:
+{'total_executed': 566, 'completed': 566, 'failed': 0, 'success_rate': 1.0}
+
+Fairness queues:
+{1: 2.9999999999999982, 2: 5.599999999999991}
+
+Metrics:
+{'total_requests': 700, 'admitted_requests': 566, 'rejected_requests': 134, 'executed_requests': 566, 'successful_requests': 566, 'execution_failures': 0, 'admission_ratio': 0.8085714285714286, 'overall_success_ratio': 0.8085714285714286, 'execution_success_ratio': 1.0, 'total_profit': 737.5999999999974, 'total_cache_replacement_cost': 0.0, 'average_profit_per_recorded_completion': 1.3031802120141343, 'average_latency': 1.3158325393345676, 'average_compute_utilization': 0.38639999999999997, 'average_bandwidth_utilization': 0.38639999999999997, 'average_cache_utilization': 0.9, 'average_planned_compute_utilization': 0.38639999999999997, 'average_planned_bandwidth_utilization': 0.38639999999999997, 'class_arrivals': {1: 378, 2: 322}, 'class_completions': {1: 310, 2: 256}, 'class_completion_ratios': {1: 0.8201058201058201, 2: 0.7950310559006211}, 'class_selected': {1: 310, 2: 256}, 'class_not_selected': {1: 68, 2: 66}, 'class_admitted': {1: 310, 2: 256}, 'class_allocation_failed': {1: 0, 2: 0}}
+
+Optimization iterations: 368
+
+Epoch status:
+{'current_epoch': 25, 'current_slot': 500, 'epoch_length': 20, 'is_new_epoch': True, 'cached_configuration_ids': ['C_2', 'C_4'], 'selected_value': 520.0, 'scaled_value': 68, 'last_cache_transition': {'installed_configuration_ids': [], 'evicted_configuration_ids': [], 'cached_configuration_ids': ['C_2', 'C_4'], 'used_storage': 90.0, 'available_storage': 10.0, 'replacement_cost': 0.0, 'cumulative_replacement_cost': 0.0}, 'cache_placement_count': 25}
+
+RESOURCE UTILIZATION VALIDATION PASSED!
+REQUEST ACCOUNTING VALIDATION PASSED!
+
+SIMULATION STATE VALIDATION PASSED!
+
+============================================================
+SIMULATION COMPLETED SUCCESSFULLY
+============================================================

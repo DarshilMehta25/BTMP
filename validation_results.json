@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "pytest_passed": 31,
+    "pytest_failed": 0,
+    "compileall": "passed",
+    "smoke_500_slots": "passed",
+    "paper_horizon_10000_slots": "passed",
+    "seed": 42
+  },
+  "paper_horizon_metrics": {
+    "total_slots": 10000,
+    "epochs": 500,
+    "total_requests": 14096,
+    "admitted_requests": 11371,
+    "rejected_requests": 2725,
+    "successful_executions": 11371,
+    "execution_failures": 0,
+    "total_profit": 15257.599999999407,
+    "average_latency": 1.3311543757026794,
+    "average_compute_utilization": 0.38322,
+    "average_bandwidth_utilization": 0.38322,
+    "average_cache_utilization": 0.898,
+    "class_completion_ratios": {
+      "1": 0.8126582278481013,
+      "2": 0.8006012024048096
+    },
+    "class_completion_target": 0.8,
+    "total_cache_replacement_cost": 0.0
+  }
+}

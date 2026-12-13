@@ -34,6 +34,6 @@ class DemandPredictor:
 
         for service_class in self.service_classes:
 
-            self.predict_class_demand(service_class.class_id)
+            self.predict_class_demand(service_class.service_class_id)
 
         return self.predicted_demand
