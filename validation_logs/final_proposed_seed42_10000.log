@@ -1,0 +1,68 @@
+
+============================================================
+FAIRNESS-AWARE EDGE SIMULATION
+============================================================
+
+[1] Initializing experiment setup...
+Service classes: 2
+End devices: 4
+DNN configurations: 4
+
+[2] Initializing fairness manager...
+
+[3] Initializing configuration cache...
+
+[4] Initializing epoch manager...
+
+[5] Initializing request generator...
+
+[6] Initializing candidate option generator...
+
+[7] Initializing LR-PDH optimizer...
+
+[8] Initializing resource allocator...
+
+[9] Initializing inference executor...
+
+[10] Initializing metrics collector...
+
+[11] Connecting simulation components...
+
+============================================================
+STARTING SIMULATION
+Total slots: 10000
+Random seed: 42
+Selection algorithm: lr-pdh
+Allocation mode: paired
+Cache algorithm: fptas
+============================================================
+
+============================================================
+SIMULATION SUMMARY
+============================================================
+
+Total slots: 10000
+Total profit: 15235.659001749405
+
+Execution statistics:
+{'total_executed': 11362, 'completed': 11362, 'failed': 0, 'success_rate': 1.0}
+
+Fairness queues:
+{1: 0.0, 2: 3.5999999999999686}
+
+Metrics:
+{'total_requests': 14096, 'admitted_requests': 11362, 'rejected_requests': 2734, 'executed_requests': 11362, 'successful_requests': 11362, 'execution_failures': 0, 'admission_ratio': 0.806044267877412, 'overall_success_ratio': 0.806044267877412, 'execution_success_ratio': 1.0, 'total_profit': 15235.659001749405, 'total_cache_replacement_cost': 10.740998249999993, 'cache_installations': 44, 'cache_evictions': 42, 'cache_updates': 500, 'cache_replacement_events': 86, 'cache_replacement_rate_per_epoch': 0.172, 'cache_hit_ratio': 0.979994324631101, 'cache_hits': 13814, 'cache_misses': 282, 'cache_cost_download': 3.33, 'cache_cost_installation': 0.7509982499999999, 'cache_cost_eviction': 0.0, 'cache_cost_interruption': 6.66, 'average_profit_per_recorded_completion': 1.3418764302059496, 'average_latency': 1.3316603482768972, 'average_compute_utilization': 0.38288, 'average_bandwidth_utilization': 0.38288, 'average_cache_utilization': 0.8979, 'average_planned_compute_utilization': 0.38288, 'average_planned_bandwidth_utilization': 0.38288, 'class_arrivals': {1: 7110, 2: 6986}, 'class_completions': {1: 5770, 2: 5592}, 'class_completion_ratios': {1: 0.8115330520393812, 2: 0.800458058975093}, 'class_selected': {1: 5770, 2: 5592}, 'class_not_selected': {1: 1340, 2: 1394}, 'class_admitted': {1: 5770, 2: 5592}, 'class_allocation_failed': {1: 0, 2: 0}}
+
+Optimization iterations: 7601
+
+Epoch status:
+{'current_epoch': 500, 'current_slot': 10000, 'epoch_length': 20, 'is_new_epoch': True, 'cached_configuration_ids': ['C_2', 'C_4'], 'selected_value': 503.9999999999997, 'scaled_value': 66, 'last_cache_transition': {'installed_configuration_ids': [], 'evicted_configuration_ids': [], 'cached_configuration_ids': ['C_2', 'C_4'], 'used_storage': 90.0, 'available_storage': 10.0, 'replacement_cost': 0, 'cumulative_replacement_cost': 10.740998249999993, 'cache_updates': 500, 'replacement_events': 86, 'cost_breakdown': {'download': 0, 'installation': 0, 'eviction': 0, 'interruption': 0, 'total': 0}}, 'cache_placement_count': 500}
+
+RESOURCE UTILIZATION VALIDATION PASSED!
+REQUEST ACCOUNTING VALIDATION PASSED!
+
+SIMULATION STATE VALIDATION PASSED!
+
+============================================================
+SIMULATION COMPLETED SUCCESSFULLY
+============================================================

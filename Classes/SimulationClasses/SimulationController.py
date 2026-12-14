@@ -141,11 +141,13 @@ class SimulationController:
         replacement_cost = float(transition.get("replacement_cost", 0.0))
         if replacement_cost < 0:
             raise ValueError("Cache replacement cost cannot be negative.")
-        if replacement_cost:
+        if transition:
             self.total_profit -= replacement_cost
-            self.metrics_collector.record_cache_replacement_cost(
-                replacement_cost
-            )
+            if hasattr(self.metrics_collector, "record_cache_transition"):
+                self.metrics_collector.record_cache_transition(transition)
+            elif hasattr(self.metrics_collector, "record_cache_replacement_cost"):
+                # Backward compatibility for lightweight test doubles.
+                self.metrics_collector.record_cache_replacement_cost(replacement_cost)
 
         return result
 
@@ -167,6 +169,33 @@ class SimulationController:
             sc.service_class_id: 0
             for sc in self.service_classes
         }
+
+        # Record request-side demand independently of cache hits. This avoids
+        # the LRU/LFU cold-start feedback trap: an uncached configuration can
+        # still accumulate demand history and become eligible next epoch.
+        cached = self.cache_manager.get_cached_configurations()
+        for request in requests:
+            eligible_cached = any(
+                c.service_class_id == request.service_class_id
+                and c.satisfies_accuracy(request.minimum_accuracy)
+                for c in cached
+            )
+            self.metrics_collector.record_cache_hit(eligible_cached)
+            policy = getattr(self, "cache_policy", None)
+            if policy is not None:
+                candidates = [
+                    c for c in self.cache_update_callback(
+                        self.epoch_manager.current_epoch
+                    )["configurations"]
+                    if c.service_class_id == request.service_class_id
+                    and c.satisfies_accuracy(request.minimum_accuracy)
+                ]
+                if candidates:
+                    # Demand is attributed to the lightest feasible variant;
+                    # this is a deterministic proxy when request-to-variant
+                    # demand telemetry is unavailable.
+                    target = min(candidates, key=lambda c: (c.storage, str(c.configuration_id)))
+                    policy.record_access(target.configuration_id)
 
         # Actual successfully allocated resources in this slot.
         actual_computation_used = 0.0

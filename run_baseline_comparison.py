@@ -58,6 +58,17 @@ def run_one(root: Path, slots: int, seed: int, cache: str, selection: str):
         "successful_requests": metrics["successful_requests"],
         "admission_ratio": metrics["admission_ratio"],
         "cache_replacement_cost": metrics["total_cache_replacement_cost"],
+        "cache_installations": metrics["cache_installations"],
+        "cache_evictions": metrics["cache_evictions"],
+        "cache_replacement_events": metrics["cache_replacement_events"],
+        "cache_replacement_rate_per_epoch": metrics["cache_replacement_rate_per_epoch"],
+        "cache_hit_ratio": metrics["cache_hit_ratio"],
+        "cache_hits": metrics["cache_hits"],
+        "cache_misses": metrics["cache_misses"],
+        "cache_cost_download": metrics["cache_cost_download"],
+        "cache_cost_installation": metrics["cache_cost_installation"],
+        "cache_cost_eviction": metrics["cache_cost_eviction"],
+        "cache_cost_interruption": metrics["cache_cost_interruption"],
     }
     for class_id, ratio in metrics["class_completion_ratios"].items():
         result[f"class_{class_id}_completion_ratio"] = ratio

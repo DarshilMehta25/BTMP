@@ -1,0 +1,123 @@
+{
+  "source": "Paper Table 4 and Appendix B; all unspecified values below are explicit simulation assumptions, not author-reported values.",
+  "units": {
+    "money": "normalized profit credits",
+    "storage": "MB",
+    "time": "seconds",
+    "compute": "normalized compute units",
+    "bandwidth": "normalized bandwidth units"
+  },
+  "simulation": {
+    "slot_duration_ms": 100,
+    "epoch_length_slots": 20,
+    "epochs": 500,
+    "total_slots": 10000,
+    "independent_runs": 3,
+    "random_seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "workload": {
+    "number_of_service_classes": 2,
+    "note": "Two classes retained for the general comparison because Table 4 leaves K unspecified. The paper's dedicated fairness experiments require five classes and are not represented by this two-class run.",
+    "configurations_per_class": 2,
+    "arrival_rate_per_class_per_slot": 0.7,
+    "accuracy_requirement_ranges": {
+      "1": [
+        0.8,
+        0.95
+      ],
+      "2": [
+        0.9,
+        0.98
+      ]
+    },
+    "deadline_ranges": {
+      "1": [
+        1.0,
+        2.0
+      ],
+      "2": [
+        1.0,
+        2.0
+      ]
+    },
+    "reservation_price_distribution": "Existing request generator distributions retained; see RequestGenerator.py.",
+    "device_population_per_class": 2
+  },
+  "infrastructure": {
+    "cache_capacity": 100,
+    "compute_capacity": 100,
+    "bandwidth_capacity": 100,
+    "compute_allocation_levels": [
+      20,
+      30,
+      40
+    ],
+    "bandwidth_allocation_levels": [
+      20,
+      30,
+      40
+    ],
+    "compute_unit_cost": 0.01,
+    "bandwidth_unit_cost": 0.01
+  },
+  "algorithm": {
+    "lyapunov_V": 10,
+    "fptas_epsilon": 0.1,
+    "lr_pdh_iteration_limit": "Existing LRPDH implementation stopping condition; see LRPDH.py.",
+    "prediction_history_window_epochs": 5,
+    "prediction_note": "Existing deterministic synthetic profit/completion predictors are retained and clearly labeled as simulation assumptions; not empirical forecasts."
+  },
+  "fairness_experiments": {
+    "paper_equal_targets_five_classes": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "paper_heterogeneous_targets_five_classes": [
+      0.9,
+      0.85,
+      0.8,
+      0.75,
+      0.7
+    ],
+    "implemented_general_two_class_targets": [
+      0.8,
+      0.8
+    ]
+  },
+  "cache_replacement_assumptions": {
+    "download_link_mbps": 500,
+    "download_unit_cost_credit_per_mb": 0.002,
+    "installation_time_seconds_by_configuration": {
+      "C_1": 0.45,
+      "C_2": 0.6,
+      "C_3": 0.525,
+      "C_4": 0.75
+    },
+    "incremental_install_power_watts": 35,
+    "electricity_equivalent_credit_per_joule": 2e-06,
+    "installation_time_cost_credit_per_second": 0.03,
+    "eviction_cost_credit_by_configuration": {
+      "C_1": 0.01,
+      "C_2": 0.01,
+      "C_3": 0.01,
+      "C_4": 0.01
+    },
+    "eviction_assumption": "Nonzero stateless-artifact cleanup/accounting overhead assumption: 0.01 normalized credits per evicted configuration. This is an explicit modeling assumption, not a paper-reported measurement; set to zero only when cleanup overhead is intentionally neglected.",
+    "interruption_loss_credit_by_configuration": {
+      "C_1": 0.12,
+      "C_2": 0.16,
+      "C_3": 0.14,
+      "C_4": 0.2
+    },
+    "interruption_loss_method": "lambda_kv * interruption_duration * average_loss_per_affected_request, represented by configuration-level interruption_loss estimates in this simplified simulator.",
+    "cost_basis": "Normalized profit credits, not INR/USD; replace with measured deployment data for empirical claims.",
+    "eviction_cost_basis": "0.01 normalized credits per evicted configuration, assumed cleanup and cache-index maintenance overhead."
+  }
+}

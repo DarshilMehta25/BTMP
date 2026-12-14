@@ -16,6 +16,17 @@ class MetricsCollector:
         # Profit
         self.total_profit = 0.0
         self.total_cache_replacement_cost = 0.0
+        self.cache_installations = 0
+        self.cache_evictions = 0
+        self.cache_updates = 0
+        self.cache_replacement_events = 0
+        self.cache_hits = 0
+        self.cache_misses = 0
+        self.cache_cost_breakdown = {
+            "download": 0.0, "installation": 0.0,
+            "eviction": 0.0, "interruption": 0.0,
+        }
+        self.cache_replacement_cost_history = []
         self.simulation_profit_history = []
         self.slot_profit_history = []
 
@@ -188,13 +199,30 @@ class MetricsCollector:
         self.total_profit += profit
         self.simulation_profit_history.append(profit)
 
-    def record_cache_replacement_cost(self, cost):
-        """Record an epoch-level cache cost without treating it as a request completion."""
-        cost = float(cost)
+    def record_cache_transition(self, transition):
+        """Record actual cache changes and their realized cost breakdown."""
+        transition = transition or {}
+        installed = len(transition.get("installed_configuration_ids", []))
+        evicted = len(transition.get("evicted_configuration_ids", []))
+        self.cache_installations += installed
+        self.cache_evictions += evicted
+        self.cache_replacement_events += installed + evicted
+        self.cache_updates += 1
+        cost = float(transition.get("replacement_cost", 0.0))
         if cost < 0:
             raise ValueError("Cache replacement cost cannot be negative.")
         self.total_cache_replacement_cost += cost
         self.total_profit -= cost
+        breakdown = transition.get("cost_breakdown", {}) or {}
+        for component in self.cache_cost_breakdown:
+            self.cache_cost_breakdown[component] += float(breakdown.get(component, 0.0))
+        self.cache_replacement_cost_history.append(cost)
+
+    def record_cache_hit(self, hit):
+        if hit:
+            self.cache_hits += 1
+        else:
+            self.cache_misses += 1
 
     def record_slot_profit(self, profit):
 
@@ -396,6 +424,24 @@ class MetricsCollector:
 
             "total_profit": self.total_profit,
             "total_cache_replacement_cost": self.total_cache_replacement_cost,
+            "cache_installations": self.cache_installations,
+            "cache_evictions": self.cache_evictions,
+            "cache_updates": self.cache_updates,
+            "cache_replacement_events": self.cache_replacement_events,
+            "cache_replacement_rate_per_epoch": (
+                self.cache_replacement_events / self.cache_updates
+                if self.cache_updates else 0.0
+            ),
+            "cache_hit_ratio": (
+                self.cache_hits / (self.cache_hits + self.cache_misses)
+                if (self.cache_hits + self.cache_misses) else 0.0
+            ),
+            "cache_hits": self.cache_hits,
+            "cache_misses": self.cache_misses,
+            "cache_cost_download": self.cache_cost_breakdown["download"],
+            "cache_cost_installation": self.cache_cost_breakdown["installation"],
+            "cache_cost_eviction": self.cache_cost_breakdown["eviction"],
+            "cache_cost_interruption": self.cache_cost_breakdown["interruption"],
 
             "average_profit_per_recorded_completion":
                 self.calculate_average_profit(),

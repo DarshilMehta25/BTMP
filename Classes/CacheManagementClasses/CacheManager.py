@@ -19,6 +19,12 @@ class CacheManager:
         self.cache_update_history = []
         self.total_installations = 0
         self.total_evictions = 0
+        self.total_cache_updates = 0
+        self.total_replacement_events = 0
+        self.replacement_cost_breakdown = {
+            "download": 0.0, "installation": 0.0,
+            "eviction": 0.0, "interruption": 0.0,
+        }
 
     def install_configuration(self, configuration):
         result = self.configuration_cache.add_configuration(configuration)
@@ -97,6 +103,14 @@ class CacheManager:
 
         self.record_cache_state()
         self.total_replacement_cost += replacement_cost
+        self.total_cache_updates += 1
+        self.total_replacement_events += len(to_install) + len(to_evict)
+        if self.replacement_cost_model is not None:
+            breakdown = self.replacement_cost_model.get_last_breakdown()
+            for component in self.replacement_cost_breakdown:
+                self.replacement_cost_breakdown[component] += float(
+                    breakdown.get(component, 0.0)
+                )
 
         return {
             "installed_configuration_ids": to_install,
@@ -106,6 +120,10 @@ class CacheManager:
             "available_storage": self.configuration_cache.get_available_storage(),
             "replacement_cost": replacement_cost,
             "cumulative_replacement_cost": self.total_replacement_cost,
+            "cache_updates": self.total_cache_updates,
+            "replacement_events": self.total_replacement_events,
+            "cost_breakdown": self.replacement_cost_model.get_last_breakdown()
+                if self.replacement_cost_model is not None else {},
         }
 
     # Read-through interface used by SimulationController and MetricsCollector.

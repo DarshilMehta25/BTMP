@@ -1,0 +1,42 @@
+{
+  "experiment": "FPTAS-FACC + LR-PDH + FASRA",
+  "slots": 10000,
+  "seed": 42,
+  "net_profit_normalized_credits": 15235.659001749405,
+  "successful_requests": 11362,
+  "total_requests": 14096,
+  "admission_ratio": 0.806044267877412,
+  "average_latency": 1.3316603482768972,
+  "compute_utilization": 0.38288,
+  "bandwidth_utilization": 0.38288,
+  "cache_utilization": 0.8979,
+  "cache_replacement_cost": 11.160998250000002,
+  "cache_installations": 44,
+  "cache_evictions": 42,
+  "cache_replacement_events": 86,
+  "cache_replacement_rate_per_epoch": 0.172,
+  "cache_hit_ratio": 0.979994324631101,
+  "cache_hits": 13814,
+  "cache_misses": 282,
+  "cache_cost_download": 3.33,
+  "cache_cost_installation": 0.7509982499999999,
+  "cache_cost_eviction": 0.4200000000000002,
+  "cache_cost_interruption": 6.66,
+  "class_completion_ratios": {
+    "1": 0.8115330520393812,
+    "2": 0.800458058975093
+  },
+  "validation": {
+    "compileall": "passed",
+    "pytest": "37 passed",
+    "500_slot_smoke_test": "passed",
+    "10000_slot_run": "passed"
+  },
+  "total_profit": 15235.239001749404,
+  "average_profit_per_slot": 1.5235239001749403,
+  "average_compute_utilization": 0.38288,
+  "average_bandwidth_utilization": 0.38288,
+  "average_cache_utilization": 0.8979,
+  "runs": 1,
+  "note": "Fresh 10,000-slot proposed-method rerun after nonzero eviction-cost assumption update; normalized credits."
+}

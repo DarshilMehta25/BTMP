@@ -74,11 +74,25 @@ def create_experiment_setup():
     # 5. CONFIGURATIONS
     # ------------------------------------------------
 
+    # Model sizes are representative values (MB) within the CNN size range
+    # discussed in Appendix B. Installation profiles are explicit assumptions.
     configurations = [
-        Configuration("C_1", "M_1", 1, 30, 0.85, 20, 5),
-        Configuration("C_2", "M_1", 1, 40, 0.95, 35, 8),
-        Configuration("C_3", "M_2", 2, 35, 0.92, 25, 6),
-        Configuration("C_4", "M_2", 2, 50, 0.98, 40, 10)
+        Configuration("C_1", "M_1", 1, 30.0, 0.85, 20, 5,
+                      download_size=30.0, installation_time=0.45,
+                      installation_energy=15.75, eviction_cost=0.01,
+                      interruption_loss=0.12),
+        Configuration("C_2", "M_1", 1, 40.0, 0.95, 35, 8,
+                      download_size=40.0, installation_time=0.60,
+                      installation_energy=21.00, eviction_cost=0.01,
+                      interruption_loss=0.16),
+        Configuration("C_3", "M_2", 2, 35.0, 0.92, 25, 6,
+                      download_size=35.0, installation_time=0.525,
+                      installation_energy=18.375, eviction_cost=0.01,
+                      interruption_loss=0.14),
+        Configuration("C_4", "M_2", 2, 50.0, 0.98, 40, 10,
+                      download_size=50.0, installation_time=0.75,
+                      installation_energy=26.25, eviction_cost=0.01,
+                      interruption_loss=0.20),
     ]
 
     for config in configurations:

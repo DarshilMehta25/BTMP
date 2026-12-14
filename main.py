@@ -7,6 +7,7 @@ from Classes.FairnessClasses.FairnessManager import FairnessManager
 
 from Classes.CacheManagementClasses.ConfigurationCache import ConfigurationCache
 from Classes.CacheManagementClasses.CacheManager import CacheManager
+from Classes.CacheManagementClasses.CacheReplacementCost import CacheReplacementCost
 from Classes.CacheManagementClasses.FPTASFACC import FPTASFACC
 from Classes.BaselineModelClasses.LRUCacheBaseline import LRUCacheBaseline
 from Classes.BaselineModelClasses.LFUCacheBaseline import LFUCacheBaseline
@@ -29,8 +30,8 @@ from Classes.SimulationClasses.SimulationController import SimulationController
 
 def main():
     parser = argparse.ArgumentParser(description="Fairness-aware edge simulation")
-    parser.add_argument("--slots", type=int, default=500,
-                        help="Number of simulation slots (default: 500; paper horizon: 10000)")
+    parser.add_argument("--slots", type=int, default=10000,
+                        help="Number of simulation slots (default: paper horizon 10000)")
     parser.add_argument("--seed", type=int, default=42,
                         help="Random seed for request generation")
     parser.add_argument("--selection-algorithm", choices=("lr-pdh", "greedy", "profit-only"), default="lr-pdh",
@@ -81,9 +82,21 @@ def main():
     print("\n[3] Initializing configuration cache...")
 
     configuration_cache = ConfigurationCache(edge_server)
+    # Assumed Appendix-B cost parameters (profit-credit units):
+    # 500 Mbps model repository link; 0.002 credits/MB transfer charge;
+    # 0.03 credits/second install overhead; 35 W incremental install power;
+    # 0.000002 credits/J energy tariff equivalent. Interruption loss is
+    # configuration-specific and stored in each Configuration. Stateless
+    # model eviction cleanup is assumed negligible (paper Appendix B permits 0).
+    replacement_cost_model = CacheReplacementCost(
+        download_unit_cost=0.002,
+        installation_time_unit_cost=0.03,
+        installation_energy_unit_cost=0.000002,
+    )
     cache_manager = CacheManager(
         edge_server=edge_server,
-        configuration_cache=configuration_cache
+        configuration_cache=configuration_cache,
+        replacement_cost_model=replacement_cost_model,
     )
     if args.cache_algorithm == "lru":
         cache_policy = LRUCacheBaseline(configuration_cache)
@@ -117,10 +130,15 @@ def main():
 
     def cache_prediction_callback(current_epoch):
 
+        installation_costs, eviction_costs = (
+            replacement_cost_model.calculate_configuration_costs(configurations)
+        )
         return {
             "configurations": configurations,
             "predicted_profit": predicted_profit,
-            "predicted_completions": predicted_completions
+            "predicted_completions": predicted_completions,
+            "installation_costs": installation_costs,
+            "eviction_costs": eviction_costs,
         }
 
     # ========================================================
