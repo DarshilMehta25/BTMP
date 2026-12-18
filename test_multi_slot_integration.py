@@ -48,23 +48,18 @@ def test_multi_slot_integration():
     cache_manager = ConfigurationCache(edge_server)
 
     fptas = FPTASFACC(
-        cache_capacity=100,
+        cache_capacity=edge_server.storage,
         epsilon=0.1,
-        V=10
+        V=10,
+        one_per_class=True,
     )
 
     predicted_profit = {
-        "C_1": 10,
-        "C_2": 20,
-        "C_3": 15,
-        "C_4": 25
+        f"C_{i}": 10 + 2 * i for i in range(1, 11)
     }
 
     predicted_completions = {
-        "C_1": 5,
-        "C_2": 8,
-        "C_3": 6,
-        "C_4": 9
+        f"C_{i}": 4 + (i % 4) for i in range(1, 11)
     }
 
     def cache_prediction_callback(current_epoch):
@@ -91,33 +86,12 @@ def test_multi_slot_integration():
     request_generator = RequestGenerator(
         service_classes=service_classes,
         devices=devices,
-
-        arrival_rates={
-            1: 2,
-            2: 2
-        },
-
-        accuracy_ranges={
-            1: (0.80, 0.95),
-            2: (0.90, 0.98)
-        },
-
-        deadline_ranges={
-            1: (1.0, 2.0),
-            2: (1.0, 2.0)
-        },
-
-        spectral_efficiency_range=(1.5, 2.5),
-
-        device_costs={
-            "ED_1": {"C_1": 4, "C_2": 4},
-            "ED_2": {"C_1": 4, "C_2": 4},
-            "ED_3": {"C_3": 5, "C_4": 5},
-            "ED_4": {"C_3": 5, "C_4": 5}
-        },
-
+        arrival_rates=setup["arrival_rates"],
+        accuracy_ranges=setup["accuracy_ranges"],
+        deadline_ranges=setup["deadline_ranges"],
+        spectral_efficiency_range=setup["spectral_efficiency_range"],
+        device_costs=setup["device_costs"],
         local_costs=local_costs,
-
         random_seed=42
     )
 
@@ -307,6 +281,6 @@ def test_multi_slot_integration():
 
     assert edge_server.available_bandwidth == edge_server.bandwidth
 
-    assert len(epoch_manager.last_selected_configurations) <= 4
+    assert len(epoch_manager.last_selected_configurations) <= len(configurations)
 
     print("\n500-SLOT INTEGRATION TEST PASSED!")

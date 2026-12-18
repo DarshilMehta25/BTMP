@@ -19,9 +19,10 @@ cache_manager = ConfigurationCache(edge_server)
 
 # 3. FPTAS-FACC
 optimizer = FPTASFACC(
-    cache_capacity=100,
+    cache_capacity=edge_server.storage,
     epsilon=0.1,
-    V=10
+    V=10,
+    one_per_class=True,
 )
 
 # 4. Epoch manager
@@ -33,22 +34,19 @@ epoch_manager = EpochManager(
 
 # 5. Prediction inputs (test values)
 predicted_profit = {
-    "C_1": 10,
-    "C_2": 20,
-    "C_3": 15,
-    "C_4": 25
+    f"C_{i}": 10 + 2 * i for i in range(1, 11)
 }
 
 predicted_completions = {
-    "C_1": 5,
-    "C_2": 8,
-    "C_3": 6,
-    "C_4": 9
+    f"C_{i}": 4 + (i % 4) for i in range(1, 11)
 }
 
 fairness_queues = {
     1: 2,
-    2: 3
+    2: 3,
+    3: 2,
+    4: 1,
+    5: 2,
 }
 
 

@@ -1,8 +1,11 @@
 class LFUCacheBaseline:
     """Least-frequently-used cache replacement baseline (LRU tie-break)."""
 
-    def __init__(self, configuration_cache):
+    def __init__(self, configuration_cache, decay_factor=1.0):
+        if not 0.0 < decay_factor <= 1.0:
+            raise ValueError("decay_factor must be in (0, 1].")
         self.configuration_cache = configuration_cache
+        self.decay_factor = float(decay_factor)
         self.access_frequency = {}
         self.last_access = {}
         self._clock = 0
@@ -74,5 +77,8 @@ class LFUCacheBaseline:
             if size <= capacity and used + size <= capacity:
                 selected.append(config)
                 used += size
+        if self.decay_factor < 1.0 and self.access_frequency:
+            for key in list(self.access_frequency):
+                self.access_frequency[key] *= self.decay_factor
         return selected
 

@@ -1,50 +1,39 @@
 # BTMP — Fairness-Aware Configuration Caching and Resource Optimization
 
-## Final corrected assumed-parameter package
+## Five-Class Audited Parameter & Real-World Simulation Package
 
-This package is an executable simulation implementation with explicit assumptions for values omitted from the paper's Table 4 and Appendix B. It is **not an exact numerical reproduction** of the paper because the paper does not publish all workload, infrastructure, pricing, and hardware-profiling parameters.
+This package implements the five-class, ten-configuration, ten-device Mobile Edge Computing (MEC) simulation aligned with `BTMP_5Class_Complete_Audited_Parameter_Citation_Matrix.pdf` and the source paper's Table 4, Section C.2, and Appendix B.
 
 ## Quick start
 
 ```bash
 python -m pip install -r requirements.txt
-python main.py --slots 10000 --seed 42 --quiet
 python -m pytest -q
-python plot_results.py
+python main.py --slots 10000 --seed 42 --quiet --json-out final_proposed_seed42_metrics.json
+python run_baseline_comparison.py --slots 10000 --runs 10 --base-seed 42 --output-dir experiment_results
+python run_baseline_comparison.py --slots 10000 --runs 5 --base-seed 42 --fairness-profile heterogeneous --output-dir experiment_results_heterogeneous
+python plot_results.py --data-dir experiment_results --output-dir final_assumed_graphs
 ```
 
-The main simulation uses the paper's 10,000-slot horizon. The included presentation comparison and graphs use a separately completed, common-seed diagnostic experiment: five algorithms, seeds 42/43/44, and 1,000 slots per run. This shorter horizon was used to complete a comparable multi-seed analysis within available execution time. Do not label those graphs as 10,000-slot results.
+## Parameter summary (Five-Class Matrix alignment)
 
-To reproduce a longer comparison locally, run `python run_baseline_comparison.py --slots 10000 --runs 10 --base-seed 42 --output-dir experiment_results`; this writes a separate result folder and does not overwrite the included presentation dataset.
+- **Service classes (`K`)**: `5` classes (`Class_1`..`Class_5`), `2` configurations per class (`10` total: `C_1`..`C_10`), `2` end devices per class (`10` total: `ED_1`..`ED_10`).
+- **Configuration storage (`MB`)**: `[20, 25, 25, 30, 20, 30, 25, 35, 20, 30]`.
+- **Configuration accuracy profiles**: `[0.92, 0.98, 0.92, 0.98, 0.87, 0.93, 0.82, 0.88, 0.82, 0.88]`.
+- **Edge server capacities**: cache `S = 120` MB-equivalent, compute `F = 100` normalized units, bandwidth `W = 100` normalized units (`c_f = c_w = 0.01`).
+- **Allocation discretization**: `GF = 3` compute levels `[25, 40, 55]` and `GW = 3` bandwidth levels `[20, 35, 50]` (`independent` Cartesian grid by default).
+- **Timing & horizon**: `100 ms` slots, `M = 20` slots/epoch (`2 s/epoch`), `E = 500` epochs, `T = 10,000` slots (`1,000 s` simulated time).
+- **Traffic & runtime modeling**: mean Poisson arrival rate `lambda_k = 0.10` per class per slot (`0.50` expected total/slot) with staggered epoch demand waves (`amplitude = 0.40`, zero sum across classes) and stochastic execution latency jitter (`mean overhead = 3%`, `std = 8%`).
+- **Algorithm parameters**: Lyapunov `V = 10`, FPTAS `epsilon = 0.1` (per-class multiple-choice knapsack), LR-PDH `R = 10` iterations (`--lr-iterations`), moving-average `DemandPredictor` (`window = 8` epochs), Beta `CompletionProbabilityEstimator` (`alpha = 9.0, beta = 1.0`), and EMA `ProfitEstimator`.
+- **Fairness target profiles**: `equal` (`[0.80, 0.80, 0.80, 0.80, 0.80]`) and `heterogeneous` (`[0.90, 0.85, 0.80, 0.75, 0.70]`).
 
-## Important files
+## Key files
 
-- `experiment_parameters_assumed.json` — assumed inputs, units, and provenance.
-- `ASSUMPTIONS_AND_FINAL_CHANGES.md` — implementation changes and research limitations.
-- `FINAL_RUN_SUMMARY.md` — proposed-method result for seed 42 at 10,000 slots.
-- `final_proposed_seed42_metrics.json` — machine-readable 10,000-slot metrics.
-- `final_assumed_comparison/baseline_comparison_runs.csv` — 15 raw observations (5 algorithms × 3 seeds).
-- `final_assumed_comparison/baseline_comparison_summary.csv` — exactly five algorithm-level means and sample standard deviations.
-- `plot_results.py` — presentation plotting script; reads the five-row summary, not the raw 15-row file.
-- `final_assumed_graphs/` — exactly 15 uniquely numbered PNG figures, one file per figure.
-- `validation_logs/` — simulation logs.
-
-## Graph and metric interpretation
-
-Every comparison graph uses one aggregated observation per algorithm (five plotted categories), with error bars showing ±1 sample standard deviation across the three seeds where applicable. The raw seed-level CSV is retained separately. Graph 10 uses grouped bars so compute and bandwidth remain visually distinguishable even when the current simulator produces equal utilization values. Equal values are shown as measured; they are not artificially separated.
-
-Graph 15 plots one mean point per algorithm, with manually offset labels to avoid overlap. Graphs are regenerated from a clean output directory, preventing stale or repeated images from previous runs.
-
-## Cache replacement cost correction
-
-The paper's Appendix B defines download, installation, eviction, and service-interruption costs. `CacheReplacementCost` is connected to `CacheManager`; installation and eviction estimates are passed into FPTAS-FACC; transition costs are deducted from net provider profit; and metrics include event counts, replacement rate, cache hit ratio, and cost components.
-
-Eviction cost uses an explicit assumed cleanup/cache-index maintenance overhead of 0.01 normalized credits per evicted configuration. This is an assumption, not a paper-reported measurement. Other assumed costs and parameter values are documented in `experiment_parameters_assumed.json`.
-
-## Scope caveat
-
-The general comparison uses two service classes and four configurations. The paper's separate fairness study specifies five classes and two target vectors. That dedicated five-class experiment is documented as a remaining scope limitation and is not falsely represented as completed by this two-class comparison.
-
-## Statistical caveat
-
-A standard deviation can legitimately be zero when all three runs produce the same value. Do not replace a genuine zero with an invented nonzero number. The earlier one-seed 10,000-slot comparison is retained as `baseline_comparison_runs_10000slot_seed42_legacy.csv` for traceability; its standard deviations are zero by construction and it must not be used as the multi-seed summary.
+- `experiment_setup.py` — 5-class, 10-config, 10-device setup and workload defaults.
+- `main.py` — CLI entry point supporting sensitivity flags (`--V`, `--epsilon`, `--lr-iterations`, `--arrival-rate`, `--cache-capacity`, `--compute-capacity`, `--bandwidth-capacity`, `--fairness-profile`).
+- `run_baseline_comparison.py` — multi-seed parallel comparison across all five algorithms with mean, sample SD, and 95% CI.
+- `plot_results.py` — generates 15 validated PNG figures across all 5 algorithms and 5 service classes.
+- `experiment_parameters_assumed.json` — machine-readable record of inputs, units, and sensitivity grids.
+- `experiment_results/` — 10-seed, 10,000-slot comparison for equal fairness targets.
+- `experiment_results_heterogeneous/` — 5-seed, 10,000-slot comparison for heterogeneous fairness targets.
+- `final_assumed_graphs/` — 15 presentation PNG figures generated from `experiment_results/`.

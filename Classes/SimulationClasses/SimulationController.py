@@ -1,4 +1,7 @@
 
+import time
+
+
 class SimulationController:
 
     def __init__(
@@ -48,6 +51,9 @@ class SimulationController:
         if total_slots <= 0:
             raise ValueError("Total slots must be positive.")
 
+        epoch_wall_time_s = 0.0
+        epoch_latencies = []
+
         for slot in range(total_slots):
 
             if getattr(self, "verbose", True):
@@ -56,22 +62,39 @@ class SimulationController:
 
             # Step 1: Cache optimization at epoch boundary.
             if self.epoch_manager.is_new_epoch():
+                t_cache = time.perf_counter()
                 self.update_cache()
+                epoch_wall_time_s += time.perf_counter() - t_cache
 
             # Step 2: Generate incoming requests.
             requests = self.request_generator.generate_requests(slot)
 
             # Step 3: Process incoming requests.
+            t_proc = time.perf_counter()
             self.process_requests(
                 requests,
                 profit_before_slot=profit_before_slot
             )
+            epoch_wall_time_s += time.perf_counter() - t_proc
+
+            for req in requests:
+                if getattr(req, "actual_latency", None) is not None:
+                    epoch_latencies.append(req.actual_latency)
 
             # Step 4: Record slot-level results.
             self.record_results()
 
             # Step 5: Advance simulation time.
             self.epoch_manager.update_slot()
+
+            if self.epoch_manager.is_new_epoch() or slot == total_slots - 1:
+                if hasattr(self.metrics_collector, "record_epoch_timing"):
+                    self.metrics_collector.record_epoch_timing(
+                        wall_time_seconds=epoch_wall_time_s,
+                        request_latencies=epoch_latencies,
+                    )
+                epoch_wall_time_s = 0.0
+                epoch_latencies = []
 
         return self.get_simulation_summary()
 
@@ -353,11 +376,11 @@ class SimulationController:
                 self.metrics_collector.record_execution(successful)
 
                 # Record actual execution latency.
-                if request.actual_latency is not None:
-
-                    self.metrics_collector.record_latency(
-                        request.actual_latency
-                    )
+                # if request.actual_latency is not None:
+                #
+                #     self.metrics_collector.record_latency(
+                #         request.actual_latency
+                #     )
 
                 # ----------------------------------
                 # Step 7: Calculate actual profit

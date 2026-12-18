@@ -64,7 +64,11 @@ class MetricsCollector:
         self.fairness_queue_history = []
 
         # Actual execution latency samples
-        self.average_latency = []
+        # self.average_latency = []
+
+        # Per-epoch algorithm wall-clock runtime (ms) and mean simulated request service time (s)
+        self.epoch_algorithm_runtime_ms = []
+        self.epoch_service_time_s = []
 
     # ==========================================
     # REQUEST METRICS
@@ -381,25 +385,28 @@ class MetricsCollector:
             self.planned_bandwidth_utilization
         )
 
-    # ==========================================
-    # LATENCY
-    # ==========================================
+    def record_epoch_timing(self, wall_time_seconds, request_latencies):
+        """Record wall-clock algorithm time and mean simulated service time for an epoch."""
+        wall_time_seconds = float(wall_time_seconds)
+        if wall_time_seconds < 0:
+            raise ValueError("Epoch wall time cannot be negative.")
+        self.epoch_algorithm_runtime_ms.append(wall_time_seconds * 1000.0)
 
-    def record_latency(self, latency):
+        latencies = [float(x) for x in request_latencies]
+        if any(x < 0 for x in latencies):
+            raise ValueError("Request latencies cannot be negative.")
+        if latencies:
+            self.epoch_service_time_s.append(sum(latencies) / len(latencies))
 
-        latency = float(latency)
-
-        if latency < 0:
-            raise ValueError("Latency cannot be negative.")
-
-        self.average_latency.append(latency)
-
-    def calculate_average_latency(self):
-
-        if not self.average_latency:
+    def calculate_mean_epoch_algorithm_runtime_ms(self):
+        if not self.epoch_algorithm_runtime_ms:
             return 0.0
+        return sum(self.epoch_algorithm_runtime_ms) / len(self.epoch_algorithm_runtime_ms)
 
-        return sum(self.average_latency) / len(self.average_latency)
+    def calculate_mean_epoch_service_time_s(self):
+        if not self.epoch_service_time_s:
+            return 0.0
+        return sum(self.epoch_service_time_s) / len(self.epoch_service_time_s)
 
     # ==========================================
     # SUMMARY
@@ -446,7 +453,11 @@ class MetricsCollector:
             "average_profit_per_recorded_completion":
                 self.calculate_average_profit(),
 
-            "average_latency": self.calculate_average_latency(),
+            # "average_latency": self.calculate_average_latency(),
+            "mean_epoch_algorithm_runtime_ms":
+                self.calculate_mean_epoch_algorithm_runtime_ms(),
+            "mean_epoch_service_time_s":
+                self.calculate_mean_epoch_service_time_s(),
 
             # Actual resource utilization
             "average_compute_utilization":

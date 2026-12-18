@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from math import isfinite
+from math import isfinite, pi, sin
 
 from Classes.RequestAndCommunicationClasses.ServiceRequest import ServiceRequest
 
@@ -18,7 +18,10 @@ class RequestGenerator:
         spectral_efficiency_range,
         device_costs=None,
         random_seed=None,
-        local_costs=None
+        local_costs=None,
+        epoch_length=20,
+        demand_wave_amplitude=0.0,
+        demand_wave_period_epochs=15
     ):
 
         if not service_classes:
@@ -42,6 +45,17 @@ class RequestGenerator:
         # Local inference costs:
         # {device_id: local_inference_cost}
         self.local_costs = local_costs or {}
+
+        if not isinstance(epoch_length, int) or epoch_length <= 0:
+            raise ValueError("Epoch length must be a positive integer.")
+        if not isfinite(demand_wave_amplitude) or not 0.0 <= demand_wave_amplitude < 1.0:
+            raise ValueError("demand_wave_amplitude must be in [0, 1).")
+        if not isfinite(demand_wave_period_epochs) or demand_wave_period_epochs <= 0:
+            raise ValueError("demand_wave_period_epochs must be positive.")
+
+        self.epoch_length = epoch_length
+        self.demand_wave_amplitude = float(demand_wave_amplitude)
+        self.demand_wave_period_epochs = float(demand_wave_period_epochs)
 
         self.rng = np.random.default_rng(random_seed)
         self.request_counter = 0
@@ -229,14 +243,26 @@ class RequestGenerator:
 
         requests = []
 
-        for service_class in self.service_classes:
+        num_classes = len(self.service_classes)
+        current_epoch = current_slot // self.epoch_length
+
+        for class_index, service_class in enumerate(self.service_classes):
 
             class_id = service_class.service_class_id
+            effective_rate = self.arrival_rates[class_id]
+            if self.demand_wave_amplitude > 0.0:
+                phase = 2.0 * pi * class_index / max(1, num_classes)
+                wave = sin(
+                    2.0 * pi * current_epoch / self.demand_wave_period_epochs
+                    + phase
+                )
+                effective_rate = max(
+                    0.0,
+                    effective_rate * (1.0 + self.demand_wave_amplitude * wave)
+                )
 
             # Poisson arrival process.
-            number_of_requests = self.rng.poisson(
-                self.arrival_rates[class_id]
-            )
+            number_of_requests = self.rng.poisson(effective_rate)
 
             for _ in range(number_of_requests):
 

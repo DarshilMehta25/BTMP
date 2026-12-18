@@ -33,23 +33,18 @@ def test_single_slot_integration():
     cache_manager = ConfigurationCache(edge_server)
 
     fptas = FPTASFACC(
-        cache_capacity=100,
+        cache_capacity=edge_server.storage,
         epsilon=0.1,
-        V=10
+        V=10,
+        one_per_class=True,
     )
 
     predicted_profit = {
-        "C_1": 10,
-        "C_2": 20,
-        "C_3": 15,
-        "C_4": 25
+        f"C_{i}": 10 + 2 * i for i in range(1, 11)
     }
 
     predicted_completions = {
-        "C_1": 5,
-        "C_2": 8,
-        "C_3": 6,
-        "C_4": 9
+        f"C_{i}": 4 + (i % 4) for i in range(1, 11)
     }
 
     selected_configs, _, _ = fptas.optimize(
@@ -78,7 +73,7 @@ def test_single_slot_integration():
             spectral_efficiency=2.0,
             local_inference_time=0.5,
             local_cost=10,
-            device_costs={"C_2": 4}
+            device_costs={"C_1": 3, "C_2": 4}
         ),
         ServiceRequest(
             request_id=2,
@@ -88,7 +83,7 @@ def test_single_slot_integration():
             spectral_efficiency=2.0,
             local_inference_time=0.5,
             local_cost=12,
-            device_costs={"C_4": 5}
+            device_costs={"C_3": 4, "C_4": 5}
         ),
         ServiceRequest(
             request_id=3,
@@ -98,7 +93,7 @@ def test_single_slot_integration():
             spectral_efficiency=2.0,
             local_inference_time=0.5,
             local_cost=10,
-            device_costs={"C_2": 3}
+            device_costs={"C_1": 3, "C_2": 3}
         )
     ]
 

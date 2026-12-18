@@ -24,7 +24,9 @@ class LRPDH:
         bandwidth_capacity,
         step_sizes,
         initial_lambda_compute=0.0,
-        initial_lambda_bandwidth=0.0
+        initial_lambda_bandwidth=0.0,
+        max_iterations=None,
+        gap_tolerance=0.0
     ):
         if (
             not isfinite(compute_capacity)
@@ -54,9 +56,20 @@ class LRPDH:
                 "Initial multipliers must be nonnegative and finite."
             )
 
+        if max_iterations is not None:
+            if not isinstance(max_iterations, int) or max_iterations <= 0:
+                raise ValueError("max_iterations must be a positive integer.")
+
+        if not isfinite(gap_tolerance) or gap_tolerance < 0:
+            raise ValueError("gap_tolerance must be nonnegative and finite.")
+
         self.compute_capacity = compute_capacity
         self.bandwidth_capacity = bandwidth_capacity
         self.step_sizes = list(step_sizes)
+        self.max_iterations = (
+            len(self.step_sizes) if max_iterations is None else max_iterations
+        )
+        self.gap_tolerance = float(gap_tolerance)
 
         self.initial_lambda_compute = initial_lambda_compute
         self.initial_lambda_bandwidth = initial_lambda_bandwidth
@@ -73,6 +86,8 @@ class LRPDH:
         self.diagnostics = {
             "optimization_calls": 0,
             "inner_iterations": 0,
+            "max_iterations": self.max_iterations,
+            "last_iterations_executed": 0,
             "infeasible_relaxed_selections": 0,
             "pfr_invocations": 0,
             "duality_gap_sum": 0.0,
@@ -234,8 +249,14 @@ class LRPDH:
         best_solution = []
         call_history = []
 
-        for iteration, step_size in enumerate(self.step_sizes, start=1):
+        active_step_sizes = list(self.step_sizes[:self.max_iterations])
+        while len(active_step_sizes) < self.max_iterations:
+            active_step_sizes.append(active_step_sizes[-1])
+
+        iterations_executed = 0
+        for iteration, step_size in enumerate(active_step_sizes, start=1):
             self.diagnostics["inner_iterations"] += 1
+            iterations_executed = iteration
 
             # Preserve the multipliers used to solve this iteration.
             lambda_compute_used = self.lambda_compute
@@ -298,6 +319,15 @@ class LRPDH:
 
             # Step 5: Update multipliers using relaxed resource consumption.
             self.update_multipliers(relaxed_selection, step_size)
+
+            if (
+                self.gap_tolerance > 0.0
+                and percentage_gap is not None
+                and percentage_gap <= self.gap_tolerance
+            ):
+                break
+
+        self.diagnostics["last_iterations_executed"] = iterations_executed
 
         # ==========================================
         # RECORD FINAL DUALITY GAP FOR THIS CALL

@@ -35,11 +35,11 @@ def test_metrics_collector():
     assert metrics.total_profit == 300
     assert metrics.calculate_average_profit() == 150
 
-    # Latency metrics.
-    metrics.record_latency(10)
-    metrics.record_latency(20)
-
-    assert metrics.calculate_average_latency() == 15
+    # Per-epoch timing metrics.
+    metrics.record_epoch_timing(0.002, [1.0, 2.0])
+    metrics.record_epoch_timing(0.004, [1.5])
+    assert abs(metrics.calculate_mean_epoch_algorithm_runtime_ms() - 3.0) < 1e-9
+    assert abs(metrics.calculate_mean_epoch_service_time_s() - 1.5) < 1e-9
 
     summary = metrics.get_summary()
 
@@ -50,7 +50,8 @@ def test_metrics_collector():
     assert summary["successful_requests"] == 1
     assert summary["execution_failures"] == 1
     assert summary["total_profit"] == 300
-    assert summary["average_latency"] == 15
+    assert abs(summary["mean_epoch_algorithm_runtime_ms"] - 3.0) < 1e-9
+    assert abs(summary["mean_epoch_service_time_s"] - 1.5) < 1e-9
 
     print("MetricsCollector tests passed!")
 
