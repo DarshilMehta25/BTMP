@@ -1,0 +1,21 @@
+FINAL CONSOLIDATED UPDATE
+
+Extract this ZIP into the root of your existing BTMP-main project and allow
+these files to overwrite existing files. Keep the folder structure intact.
+
+Files included:
+- main.py
+- experiment_setup.py
+- README.md
+- Classes/SimulationClasses/SimulationController.py
+- Classes/SimulationClasses/MetricsCollector.py
+- test_cache_replacement_profit_accounting.py (new regression test)
+
+Then run from the project root:
+    python -m pytest -q
+    python main.py
+
+The smoke test is 500 slots. The paper's full experimental horizon is 10,000
+slots. The numerical arrival-rate and unit-cost values are illustrative because
+the paper's Table 4 leaves these parameters unspecified. Do not present these
+values as paper-prescribed or the 500-slot run as a final research experiment.
