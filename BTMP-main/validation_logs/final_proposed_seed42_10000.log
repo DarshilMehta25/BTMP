@@ -1,0 +1,55 @@
+﻿
+============================================================
+FAIRNESS-AWARE EDGE SIMULATION (5-CLASS)
+============================================================
+
+[1] Initializing experiment setup...
+Service classes: 5
+End devices: 10
+DNN configurations: 10
+Fairness profile: equal
+
+============================================================
+STARTING SIMULATION
+Total slots: 10000
+Random seed: 42
+Selection algorithm: lr-pdh
+Allocation mode: independent
+Cache algorithm: fptas
+V: 10.0 | epsilon: 0.1 | R: 10
+============================================================
+
+============================================================
+SIMULATION SUMMARY
+============================================================
+
+Total slots: 10000
+Total profit: 9130.082614500025
+
+Execution statistics:
+{'total_executed': 3875, 'completed': 3403, 'failed': 472, 'success_rate': 0.8781935483870967}
+
+Fairness queues:
+{1: 82.39999999999871, 2: 102.99999999999774, 3: 116.3999999999979, 4: 155.4000000000007, 5: 130.1999999999988}
+
+Metrics:
+{'total_requests': 4979, 'admitted_requests': 3875, 'rejected_requests': 1104, 'executed_requests': 3875, 'successful_requests': 3403, 'execution_failures': 472, 'admission_ratio': 0.7782687286603736, 'overall_success_ratio': 0.6834705764209681, 'execution_success_ratio': 0.8781935483870967, 'total_profit': 9130.082614500025, 'total_cache_replacement_cost': 51.16738550000001, 'cache_installations': 277, 'cache_evictions': 272, 'cache_updates': 500, 'cache_replacement_events': 549, 'cache_replacement_rate_per_epoch': 1.098, 'cache_hit_ratio': 0.7838923478610162, 'cache_hits': 3903, 'cache_misses': 1076, 'cache_cost_download': 15.020000000000008, 'cache_cost_installation': 3.3873854999999993, 'cache_cost_eviction': 2.7199999999999993, 'cache_cost_interruption': 30.040000000000017, 'average_profit_per_recorded_completion': 2.697987070232148, 'mean_epoch_algorithm_runtime_ms': 4.049652801026241, 'mean_epoch_service_time_s': 1.0728074596393506, 'average_compute_utilization': 0.11286500000000001, 'average_bandwidth_utilization': 0.08354500000000001, 'average_cache_utilization': 0.99325, 'average_planned_compute_utilization': 0.11286500000000001, 'average_planned_bandwidth_utilization': 0.08354500000000001, 'class_arrivals': {1: 998, 2: 1031, 3: 992, 4: 979, 5: 979}, 'class_completions': {1: 720, 2: 723, 3: 679, 4: 628, 5: 653}, 'class_completion_ratios': {1: 0.7214428857715431, 2: 0.7012609117361784, 3: 0.6844758064516129, 4: 0.6414708886618999, 5: 0.6670071501532175}, 'class_selected': {1: 817, 2: 854, 4: 738, 3: 754, 5: 712}, 'class_not_selected': {1: 181, 2: 177, 4: 241, 3: 238, 5: 267}, 'class_admitted': {1: 817, 2: 854, 4: 738, 3: 754, 5: 712}, 'class_allocation_failed': {1: 0, 2: 0, 4: 0, 3: 0, 5: 0}}
+
+Optimization iterations: 3896
+
+LR-PDH diagnostics:
+{'optimization_calls': 3896, 'inner_iterations': 31730, 'max_iterations': 10, 'last_iterations_executed': 10, 'infeasible_relaxed_selections': 200, 'pfr_invocations': 200, 'duality_gap_sum': 1306.9499999999916, 'duality_gap_count': 3173, 'average_duality_gap': 0.4118972581153456, 'percentage_gap_sum': 5189.693041244453, 'percentage_gap_count': 31730, 'average_percentage_gap': 0.16355792755261434}
+
+Epoch status:
+{'current_epoch': 500, 'current_slot': 10000, 'epoch_length': 20, 'is_new_epoch': True, 'cached_configuration_ids': ['C_2', 'C_4', 'C_5', 'C_7', 'C_9'], 'selected_value': 1090.666127900147, 'scaled_value': 305, 'last_cache_transition': {'installed_configuration_ids': ['C_2', 'C_5', 'C_9'], 'evicted_configuration_ids': ['C_10', 'C_6'], 'cached_configuration_ids': ['C_2', 'C_4', 'C_5', 'C_7', 'C_9'], 'used_storage': 120.0, 'available_storage': 0.0, 'replacement_cost': 0.43931825, 'cumulative_replacement_cost': 51.16738550000001, 'cache_updates': 500, 'replacement_events': 549, 'cost_breakdown': {'download': 0.13, 'installation': 0.029318249999999997, 'eviction': 0.02, 'interruption': 0.26, 'total': 0.43931825}}, 'cache_placement_count': 500}
+
+RESOURCE UTILIZATION VALIDATION PASSED!
+REQUEST ACCOUNTING VALIDATION PASSED!
+
+SIMULATION STATE VALIDATION PASSED!
+
+Wrote JSON summary to final_proposed_seed42_metrics.json
+
+============================================================
+SIMULATION COMPLETED SUCCESSFULLY
+============================================================

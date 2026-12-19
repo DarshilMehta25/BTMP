@@ -1,0 +1,55 @@
+{
+  "source": "Detailed_Fairness_Aware_Configuration_Caching_and_Resource_Optimization.pdf, Table 4 and Appendix B",
+  "note": "The paper leaves these values unspecified. Populate from measured/author-provided inputs before claiming numerical reproduction. Do not treat nulls as zero.",
+  "simulation": {
+    "slot_duration_ms": 100,
+    "epoch_length_slots": 20,
+    "epochs": 500,
+    "total_slots": 10000,
+    "independent_runs": null,
+    "random_seeds": null
+  },
+  "workload": {
+    "number_of_service_classes": null,
+    "configurations_per_class": null,
+    "arrival_rate_per_class_per_slot": null,
+    "accuracy_requirement_ranges": null,
+    "deadline_ranges": null,
+    "reservation_price_distribution": null,
+    "device_population_per_class": null
+  },
+  "infrastructure": {
+    "cache_capacity": null,
+    "compute_capacity": null,
+    "bandwidth_capacity": null,
+    "compute_allocation_levels": null,
+    "bandwidth_allocation_levels": null,
+    "compute_unit_cost": null,
+    "bandwidth_unit_cost": null
+  },
+  "algorithm": {
+    "lyapunov_V": null,
+    "fptas_epsilon": null,
+    "lr_pdh_iteration_limit": null,
+    "beta_prior_alpha": null,
+    "beta_prior_beta": null,
+    "prediction_history_window_epochs": null,
+    "initial_cache_installation_cost_policy": null
+  },
+  "fairness_experiments": {
+    "equal_targets_five_classes": [0.8, 0.8, 0.8, 0.8, 0.8],
+    "heterogeneous_targets_five_classes": [0.9, 0.85, 0.8, 0.75, 0.7]
+  },
+  "cache_replacement_measurements": {
+    "download_size_per_configuration": null,
+    "download_time_per_configuration": null,
+    "installation_time_per_configuration": null,
+    "installation_energy_per_configuration": null,
+    "eviction_overhead_per_configuration": null,
+    "service_interruption_cost_per_configuration": null,
+    "unit_cost_time": null,
+    "unit_cost_data_transfer": null,
+    "unit_cost_compute": null,
+    "unit_cost_communication": null
+  }
+}
